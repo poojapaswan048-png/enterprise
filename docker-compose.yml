@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: trustfill-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: trustfill
+    ports:
+      # Host 5433 -> container 5432. Host port 5432 was already occupied by an
+      # unrelated local PostgreSQL service on this machine, so the container is
+      # published on 5433 instead to avoid touching that unrelated service.
+      - "5433:5432"
+    volumes:
+      - trustfill_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: trustfill-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - trustfill_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  trustfill_postgres_data:
+  trustfill_redis_data:

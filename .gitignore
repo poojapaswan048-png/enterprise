@@ -1,0 +1,42 @@
+# Env / secrets
+.env
+.env.local
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/.env*
+!frontend/.env.example
+
+# Storage / runtime artifacts
+backend/storage/documents/*
+backend/storage/questionnaires/*
+backend/storage/exports/*
+backend/storage/temp/*
+!backend/storage/**/.gitkeep
+
+# Model caches
+.cache/
+huggingface/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
